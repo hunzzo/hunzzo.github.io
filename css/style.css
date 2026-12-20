@@ -1,6 +1,4 @@
-/* 고성훈 포트폴리오
-   레이아웃: Novatr "Computational Design Portfolio Templates"(피그마 커뮤니티, CC BY 4.0) A4 판 구성을 보고 옮김.
-   화면(@media screen)은 웹 한 장으로, 인쇄(@media print)는 A4 쪽으로 같은 HTML 을 보여 준다. PDF 는 인쇄 규칙으로 뽑는다. */
+
 
 :root{
   --ink:#141414;--sub:#5e5e5e;--mute:#8d8d8d;--line:#dcdcdc;--img:#ececec;
@@ -22,7 +20,7 @@ thead th{font-weight:500;color:var(--sub);border-bottom:1.5px solid var(--ink)}
 td.n{white-space:nowrap}
 .note{color:var(--sub)}
 
-/* 어두운 전면 쪽 (표지 · 여는 쪽) */
+
 .full{position:relative;color:#fff;background-color:#111;background-repeat:no-repeat;background-size:cover;overflow:hidden}
 .cover{background-image:linear-gradient(to bottom,rgba(10,10,10,.10) 0%,rgba(10,10,10,.25) 45%,rgba(10,10,10,.92) 78%,rgba(10,10,10,.97) 100%),url(../img/cover-silo.jpg);background-position:center bottom}
 .cover h1{font-weight:500;line-height:1.22;letter-spacing:-.01em}
@@ -37,17 +35,19 @@ td.n{white-space:nowrap}
 .tools ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
 .tools li{display:inline-block;background:rgba(255,255,255,.13);line-height:1.2}
 
-/* 차례 + 소개 */
+
 .toc ol{list-style:none;margin:0;padding:0}
 .toc .sec{display:flex;justify-content:space-between;font-weight:500}
 .toc .sec a{text-decoration:none}
 .toc ol ol li{color:var(--sub)}
 .toc .who{color:var(--sub);border-bottom:1.5px solid var(--ink)}
 .toc .who b{color:var(--ink);font-weight:700;margin-right:.5em}
+.toc .who{display:flex;align-items:center;flex-wrap:wrap}
+.toc .who .face{display:block;flex:none;border-radius:50%;object-fit:cover;background:var(--img)}
 .toc .about strong{font-weight:700}
 .toc .lead{font-weight:500}
 
-/* 본문 */
+
 .blk>h3{font-weight:700}
 .pair{display:grid;grid-template-columns:1fr 1fr}
 .pair h4{font-weight:700}
@@ -56,7 +56,7 @@ ul.build{margin:0 0 .8em;padding-left:1.1em}
 ul.build li{margin-bottom:.35em}
 ul.build li::marker{color:var(--mute)}
 
-/* 장 제목 · 사실 목록 · 그림 */
+
 .ch{font-weight:700;letter-spacing:-.01em}
 .ch .no{display:block;font-weight:500;color:var(--mute)}
 dl.facts{margin:0}
@@ -65,21 +65,27 @@ dl.facts dt{flex:0 0 auto;color:var(--sub);font-weight:500}
 dl.facts dd{margin:0}
 .open .why{font-weight:500;color:rgba(255,255,255,.72)}
 .blk>h4{font-weight:700}
+.blk>.kpi{font-weight:700;font-size:1.3em;line-height:1.45;color:var(--ink);margin:0 0 .6em;letter-spacing:-.01em}
 h3.part{font-weight:700;border-top:1.5px solid var(--ink)}
 .intro{color:var(--ink)}
 figure.diagram{border:1px solid var(--line);border-radius:6px}
 figure.diagram svg{display:block;width:100%;height:auto}
 .scene>h3{font-weight:700}
 
-/* 일하는 방식 */
+
 .way .lede{color:var(--sub)}
 .stage{display:grid;align-items:start;border-top:1px solid var(--line)}
 .stage .no{display:inline-block;border-radius:999px;background:var(--img);text-align:center;color:var(--sub)}
 .stage p{margin:0}
 .closing{border-top:1.5px solid var(--ink)}
 .closing p{margin:0}
+.closing p+p{margin-top:1em}
+.closing p{font-weight:400!important;color:var(--sub)}
+.closing p{font-size:.86em!important}
+.closing p strong{display:block;font-weight:700;color:var(--ink);font-size:1.45em;line-height:1.45;margin-bottom:.35em;letter-spacing:-.01em}
+.closing p+p{margin-top:1.8em}
 
-/* ================= 화면 ================= */
+
 @media screen{
   body{font-size:16px;line-height:1.75}
   main{display:block}
@@ -111,6 +117,7 @@ figure.diagram svg{display:block;width:100%;height:auto}
   .toc ol ol li{font-size:15px;line-height:1.75}
   .toc .who{font-size:14px;margin-bottom:18px;padding-bottom:14px}
   .toc .who b{font-size:18px}
+  .toc .who .face{width:56px;height:56px;margin-right:16px}
   .toc .about p{font-size:16.5px;line-height:1.85}
   .toc .lead{font-size:19px;line-height:1.7}
 
@@ -166,7 +173,7 @@ figure.diagram svg{display:block;width:100%;height:auto}
   figure.diagram figcaption{padding-right:12px}
 }
 
-/* ================= 인쇄 (A4, PDF) ================= */
+
 @page{
   size:A4;
   background:#fff;
@@ -215,6 +222,7 @@ figure.diagram svg{display:block;width:100%;height:auto}
   .toc .about{position:absolute;left:0;bottom:0;width:118mm}
   .toc .who{font-size:8.4pt;margin-bottom:3mm;padding-bottom:3mm;border-bottom-width:.25mm}
   .toc .who b{font-size:10pt;margin-right:2mm}
+  .toc .who .face{width:13mm;height:13mm;margin-right:3.5mm}
   .toc .about p{font-size:9.2pt;line-height:1.8}
   .toc .lead{font-size:9.8pt}
 
@@ -259,7 +267,7 @@ figure.diagram svg{display:block;width:100%;height:auto}
   .closing p{font-size:10.4pt;line-height:1.8;font-weight:500}
 }
 
-/* 12-17b: 녹화 · 캡처 */
+
 figure.shot video{display:block;width:100%;height:auto;border-radius:6px;background:#111}
 figure.duo .two{font-size:0;line-height:0}
 figure.duo .two img{display:inline-block;vertical-align:top;width:calc(50% - 6px)}
@@ -273,7 +281,7 @@ figure.duo .two img+img{margin-left:12px}
   #ch1 figure.shot{width:100mm}
 }
 
-/* 움직이는 화면 — 화면에서만. 인쇄(PDF)는 정지 그림 그대로 */
+
 @media screen{
   .open.mc.has-vid{background-image:none}
   .open-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:0}
@@ -283,7 +291,7 @@ figure.duo .two img+img{margin-left:12px}
   figure.demo .demo-box svg{display:block;width:100%;height:auto}
 }
 
-/* 「사내 AI 에이전트 시스템」 첫 장 — 위젯 보드 도킹 데모(예시 데이터)를 글 오른쪽에. 글 쪽은 어둡게 덮어 읽기 쉽게. 인쇄는 정지 그림 그대로 */
+
 @media screen{
   .open.mc.has-board{background-image:none;background-color:#0b0b0b}
   .open-board{position:absolute;top:0;bottom:0;right:0;left:calc(7vw + 640px);z-index:0;overflow:hidden}
@@ -297,7 +305,7 @@ figure.duo .two img+img{margin-left:12px}
 }
 
 
-/* 차례: 짧은 장 이름을 크게, 나머지는 설명문 */
+
 .toc .sec{align-items:flex-start}
 .toc .sec>a:first-child{display:block}
 .toc .sec .no{display:block;color:var(--mute);font-weight:500}
@@ -317,7 +325,7 @@ figure.duo .two img+img{margin-left:12px}
 }
 @media print{.toc>nav>ol>li{margin-bottom:5mm}}
 
-/* 장 머리말: 차례와 같은 모양 — 큰 장 이름 + 설명문 */
+
 .ch .nm{display:block}
 .ch .ds{display:block;font-weight:500;color:var(--sub);letter-spacing:0}
 @media screen{
@@ -336,7 +344,7 @@ figure.duo .two img+img{margin-left:12px}
   .last .ch .ds{font-size:9.5pt}
 }
 
-/* 소개 칸 경력 · 주요 작업 (12-18) */
+
 .career h3{font-weight:700}
 dl.cv dd b{display:block;font-weight:600}
 dl.cv dd{color:var(--sub)}
@@ -363,7 +371,7 @@ dl.cv dd b{color:var(--ink)}
   dl.cv dd b{font-size:8.8pt;margin-bottom:.4mm}
 }
 
-/* 4장 그림 9 — MCP 대화 데모(12-18). 화면에선 한 줄씩 나타나고, 인쇄는 다 보인 그림 */
+
 code{font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace;font-size:.9em}
 @media screen{
   .mcpchat .demo-box .st{transition:opacity .35s ease,transform .35s ease}
@@ -374,6 +382,50 @@ code{font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace;font-size:.9
   #ch4 figure.mcpchat svg{display:block;width:100%;height:auto;border-radius:2mm}
 }
 
-/* 4장 그림 9 — 휴대폰 세로 화면 녹화(12-18) */
+
 @media screen{ figure.phone video,figure.phone img{max-width:330px;margin:0 auto} figure.phone figcaption{max-width:560px;margin-left:auto;margin-right:auto} }
 @media print{ figure.phone{width:128mm} figure.phone img{width:56mm;margin:0 auto;display:block;border-radius:2mm} }
+
+
+@media screen{
+  .cover.has-flow{background-image:none;background-color:#0b0b0b}
+  .cover-flow{position:absolute;inset:0;z-index:0;overflow:hidden;opacity:.5}
+  .cover-flow svg{display:block;width:100%;height:100%}
+  .cover.has-flow::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 60% 42% at 50% 74%,rgba(11,11,11,.75) 0%,rgba(11,11,11,.35) 60%,rgba(11,11,11,0) 100%)}
+  .cover.has-flow>*:not(.cover-flow){position:relative;z-index:2}
+}
+
+
+.blk .measure{font-size:.9em;line-height:1.62;color:#555;letter-spacing:-.012em}
+.kpi+.measure{margin-top:-.36em;margin-bottom:1.15em}
+.comparison{max-width:650px;margin:1.2em 0 1em;border-top:1.5px solid var(--ink);font-variant-numeric:tabular-nums}
+.comparison th,.comparison td{vertical-align:middle;padding:.62em .75em;text-align:right;border-bottom:1px solid #d9d9d9}
+.comparison tr>:first-child{text-align:left;padding-left:0}
+.comparison tr>:last-child{font-weight:700;padding-right:.2em}
+.comparison thead th{color:#555;font-weight:500;letter-spacing:-.02em}
+.comparison tbody th{font-weight:500}
+.comparison tbody tr:first-child{background:#f4f6f8}
+.comparison tbody tr:first-child th{padding-left:.5em}
+@media screen{
+ .blk .measure{font-size:14px}
+ .about .lead{line-height:1.7}
+ .open.mc .t>p{font-size:clamp(16px,1.35vw,18px);line-height:1.78;color:#f1f1f1}
+ .open.mc .t>p.lede{margin-top:14px}
+ .closing p strong,.ch .nm,.blk h3,.blk h4,.blk .kpi{text-wrap:balance}
+ .closing p,.blk p,.blk li{text-wrap:pretty}
+ .closing p{font-size:16px!important;line-height:1.82}
+ .closing p strong{font-size:1.32em;line-height:1.45}
+}
+@media screen and (max-width:560px){
+ .comparison{font-size:14px}
+ .comparison thead th{font-size:13px}
+ .comparison th,.comparison td{padding:.65em .28em}
+ .closing p strong{font-size:1.18em}
+ .toc .about{grid-row:1}
+ .toc .toc-list{grid-row:2}
+}
+@media print{
+ .comparison{font-size:9.7pt;margin:3mm 0}
+ .comparison th,.comparison td{padding:1.6mm 2mm}
+ .measure{font-size:8.5pt}
+}
